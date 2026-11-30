@@ -63,12 +63,6 @@
           "score": 4.9144387,
           "ratings": 1875
         },
-        "ggulfile": {
-          "installs": 187541,
-          "installsText": "10만+",
-          "score": 4.624549,
-          "ratings": 2763
-        },
         "filemaru": {
           "installs": 224996,
           "installsText": "10만+",
@@ -215,16 +209,6 @@
           "perkEvents": 1,
           "web": 218397,
           "webPrior": 207883
-        },
-        "ggulfile": {
-          "installs": 188432,
-          "installsText": "10만+",
-          "score": 4.6325088,
-          "ratings": 2775,
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 106356,
-          "webPrior": 188486
         },
         "filemaru": {
           "installs": 225053,
@@ -418,16 +402,6 @@
           "score": 4.9144387,
           "ratings": 1881
         },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 104552,
-          "webPrior": 187291,
-          "installs": 190038,
-          "installsText": "10만+",
-          "score": 4.6438847,
-          "ratings": 2777
-        },
         "filemaru": {
           "perkJoin": 0,
           "perkEvents": 1,
@@ -613,16 +587,6 @@
           "installsText": "10만+",
           "score": 4.9139786,
           "ratings": 1882
-        },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 102824,
-          "webPrior": 187114,
-          "installs": 190038,
-          "installsText": "10만+",
-          "score": 4.6330934,
-          "ratings": 2781
         },
         "filemaru": {
           "perkJoin": 0,
@@ -810,16 +774,6 @@
           "score": 4.9144387,
           "ratings": 1885
         },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 101093,
-          "webPrior": 186983,
-          "installs": 190852,
-          "installsText": "10만+",
-          "score": 4.6330934,
-          "ratings": 2783
-        },
         "filemaru": {
           "perkJoin": 0,
           "perkEvents": 1,
@@ -1005,16 +959,6 @@
           "installsText": "10만+",
           "score": 4.9144387,
           "ratings": 1888
-        },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 99280,
-          "webPrior": 186885,
-          "installs": 190852,
-          "installsText": "10만+",
-          "score": 4.6298933,
-          "ratings": 2784
         },
         "filemaru": {
           "perkJoin": 0,
@@ -1202,16 +1146,6 @@
           "score": 4.9153438,
           "ratings": 1890
         },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 97710,
-          "webPrior": 186766,
-          "installs": 190852,
-          "installsText": "10만+",
-          "score": 4.5857143,
-          "ratings": 2792
-        },
         "filemaru": {
           "perkJoin": 0,
           "perkEvents": 1,
@@ -1397,16 +1331,6 @@
           "installsText": "10만+",
           "score": 4.9153438,
           "ratings": 1889
-        },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 96277,
-          "webPrior": 186690,
-          "installs": 190852,
-          "installsText": "10만+",
-          "score": 4.594982,
-          "ratings": 2793
         },
         "filemaru": {
           "perkJoin": 0,
@@ -1594,16 +1518,6 @@
           "score": 4.9153438,
           "ratings": 1896
         },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 91616,
-          "webPrior": 186713,
-          "installs": 191963,
-          "installsText": "10만+",
-          "score": 4.5978646,
-          "ratings": 2796
-        },
         "filemaru": {
           "perkJoin": 0,
           "perkEvents": 1,
@@ -1789,16 +1703,6 @@
           "installsText": "10만+",
           "score": 4.91623,
           "ratings": 1900
-        },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 89198,
-          "webPrior": 186698,
-          "installs": 192308,
-          "installsText": "10만+",
-          "score": 4.6107144,
-          "ratings": 2798
         },
         "filemaru": {
           "perkJoin": 0,
@@ -1986,16 +1890,6 @@
           "score": 4.91623,
           "ratings": 1899
         },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 86435,
-          "webPrior": 179261,
-          "installs": 192308,
-          "installsText": "10만+",
-          "score": 4.608541,
-          "ratings": 2799
-        },
         "filemaru": {
           "perkJoin": 0,
           "perkEvents": 1,
@@ -2181,16 +2075,6 @@
           "installsText": "10만+",
           "score": 4.9170985,
           "ratings": 1903
-        },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 84072,
-          "webPrior": 172267,
-          "installs": 193040,
-          "installsText": "10만+",
-          "score": 4.608541,
-          "ratings": 2799
         },
         "filemaru": {
           "perkJoin": 0,
@@ -2378,16 +2262,6 @@
           "score": 4.9157896,
           "ratings": 1906
         },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 84193,
-          "webPrior": 166083,
-          "installs": 193040,
-          "installsText": "10만+",
-          "score": 4.6107144,
-          "ratings": 2801
-        },
         "filemaru": {
           "perkJoin": 0,
           "perkEvents": 1,
@@ -2573,16 +2447,6 @@
           "installsText": "10만+",
           "score": 4.9170985,
           "ratings": 1908
-        },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 84249,
-          "webPrior": 160520,
-          "installs": 193040,
-          "installsText": "10만+",
-          "score": 4.6120996,
-          "ratings": 2802
         },
         "filemaru": {
           "perkJoin": 0,
@@ -2770,16 +2634,6 @@
           "score": 4.9153438,
           "ratings": 1912
         },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 84317,
-          "webPrior": 155357,
-          "installs": 193040,
-          "installsText": "10만+",
-          "score": 4.6107144,
-          "ratings": 2805
-        },
         "filemaru": {
           "perkJoin": 0,
           "perkEvents": 1,
@@ -2965,16 +2819,6 @@
           "installsText": "10만+",
           "score": 4.9153438,
           "ratings": 1913
-        },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 84274,
-          "webPrior": 150665,
-          "installs": 193040,
-          "installsText": "10만+",
-          "score": 4.6120996,
-          "ratings": 2806
         },
         "filemaru": {
           "perkJoin": 0,
@@ -3162,16 +3006,6 @@
           "score": 4.9157896,
           "ratings": 1916
         },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 84208,
-          "webPrior": 146470,
-          "installs": 193040,
-          "installsText": "10만+",
-          "score": 4.6120996,
-          "ratings": 2807
-        },
         "filemaru": {
           "perkJoin": 0,
           "perkEvents": 1,
@@ -3357,16 +3191,6 @@
           "installsText": "10만+",
           "score": 4.9166665,
           "ratings": 1917
-        },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 84213,
-          "webPrior": 142311,
-          "installs": 194632,
-          "installsText": "10만+",
-          "score": 4.614286,
-          "ratings": 2809
         },
         "filemaru": {
           "perkJoin": 0,
@@ -3554,16 +3378,6 @@
           "score": 4.91623,
           "ratings": 1922
         },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 84367,
-          "webPrior": 138913,
-          "installs": 195464,
-          "installsText": "10만+",
-          "score": 4.6210527,
-          "ratings": 2814
-        },
         "filemaru": {
           "perkJoin": 0,
           "perkEvents": 1,
@@ -3749,16 +3563,6 @@
           "installsText": "10만+",
           "score": 4.91623,
           "ratings": 1925
-        },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 84284,
-          "webPrior": 135747,
-          "installs": 195806,
-          "installsText": "10만+",
-          "score": 4.6156583,
-          "ratings": 2815
         },
         "filemaru": {
           "perkJoin": 0,
@@ -3946,16 +3750,6 @@
           "score": 4.921466,
           "ratings": 1929
         },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 84313,
-          "webPrior": 130280,
-          "installs": 196443,
-          "installsText": "10만+",
-          "score": 4.612676,
-          "ratings": 2817
-        },
         "filemaru": {
           "perkJoin": 0,
           "perkEvents": 1,
@@ -4141,16 +3935,6 @@
           "installsText": "10만+",
           "score": 4.92228,
           "ratings": 1931
-        },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 84309,
-          "webPrior": 127251,
-          "installs": 196939,
-          "installsText": "10만+",
-          "score": 4.6153846,
-          "ratings": 2820
         },
         "filemaru": {
           "perkJoin": 0,
@@ -4338,16 +4122,6 @@
           "score": 4.921466,
           "ratings": 1930
         },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 84238,
-          "webPrior": 124535,
-          "installs": 197225,
-          "installsText": "10만+",
-          "score": 4.609929,
-          "ratings": 2821
-        },
         "filemaru": {
           "perkJoin": 0,
           "perkEvents": 1,
@@ -4533,16 +4307,6 @@
           "installsText": "10만+",
           "score": 4.92228,
           "ratings": 1932
-        },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 84354,
-          "webPrior": 120620,
-          "installs": 197574,
-          "installsText": "10만+",
-          "score": 4.602837,
-          "ratings": 2822
         },
         "filemaru": {
           "perkJoin": 0,
@@ -4730,16 +4494,6 @@
           "score": 4.9267015,
           "ratings": 1934
         },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 84403,
-          "webPrior": 117844,
-          "installs": 197895,
-          "installsText": "10만+",
-          "score": 4.599291,
-          "ratings": 2821
-        },
         "filemaru": {
           "perkJoin": 0,
           "perkEvents": 1,
@@ -4925,16 +4679,6 @@
           "installsText": "10만+",
           "score": 4.927461,
           "ratings": 1936
-        },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 84483,
-          "webPrior": 115191,
-          "installs": 198239,
-          "installsText": "10만+",
-          "score": 4.599291,
-          "ratings": 2820
         },
         "filemaru": {
           "perkJoin": 0,
@@ -5122,16 +4866,6 @@
           "score": 4.9270835,
           "ratings": 1939
         },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 84588,
-          "webPrior": 112882,
-          "installs": 198526,
-          "installsText": "10만+",
-          "score": 4.599291,
-          "ratings": 2820
-        },
         "filemaru": {
           "perkJoin": 0,
           "perkEvents": 1,
@@ -5317,16 +5051,6 @@
           "installsText": "10만+",
           "score": 4.927461,
           "ratings": 1941
-        },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 84098,
-          "webPrior": 110622,
-          "installs": 198881,
-          "installsText": "10만+",
-          "score": 4.602113,
-          "ratings": 2821
         },
         "filemaru": {
           "perkJoin": 0,
@@ -5514,16 +5238,6 @@
           "score": 4.927461,
           "ratings": 1945
         },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 84220,
-          "webPrior": 108465,
-          "installs": 199196,
-          "installsText": "10만+",
-          "score": 4.5964913,
-          "ratings": 2822
-        },
         "filemaru": {
           "perkJoin": 0,
           "perkEvents": 1,
@@ -5709,16 +5423,6 @@
           "installsText": "10만+",
           "score": 4.9326425,
           "ratings": 1946
-        },
-        "ggulfile": {
-          "perkJoin": 300,
-          "perkEvents": 1,
-          "web": 84344,
-          "webPrior": 106356,
-          "installs": 199487,
-          "installsText": "10만+",
-          "score": 4.5936394,
-          "ratings": 2827
         },
         "filemaru": {
           "perkJoin": 0,
