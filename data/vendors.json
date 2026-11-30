@@ -286,30 +286,6 @@
     "domainYear": 2007
   },
   {
-    "id": "ggulfile",
-    "name": "꿀파일",
-    "status": "active",
-    "summary": "가입 이벤트와 단순한 콘텐츠 탐색 흐름이 특징인 서비스",
-    "url": "https://ggulfile.com/",
-    "playId": "com.ggulfile.app.ggulfile_app",
-    "benefits": [
-      {
-        "kind": "join",
-        "text": "가입 300P"
-      },
-      {
-        "kind": "event",
-        "text": "페이백 이벤트"
-      }
-    ],
-    "company": {
-      "name": "주식회사 비이커뮤니케이션",
-      "bizNo": "751-81-03481"
-    },
-    "checked": "2026-10-28",
-    "domainYear": 2024
-  },
-  {
     "id": "filemaru",
     "name": "파일마루",
     "status": "active",
