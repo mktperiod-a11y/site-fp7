@@ -100,18 +100,8 @@
       "star": 4.8
     },
     {
-      "id": "tple",
-      "rank": 10,
-      "prev": null,
-      "total": 874,
-      "items": {
-        "downloads": 874
-      },
-      "star": 4.8
-    },
-    {
       "id": "filenori",
-      "rank": 11,
+      "rank": 10,
       "prev": null,
       "total": 824,
       "items": {
@@ -121,7 +111,7 @@
     },
     {
       "id": "todisk",
-      "rank": 12,
+      "rank": 11,
       "prev": null,
       "total": 811,
       "items": {
@@ -131,7 +121,7 @@
     },
     {
       "id": "filecity",
-      "rank": 13,
+      "rank": 12,
       "prev": null,
       "total": 799,
       "items": {
@@ -141,7 +131,7 @@
     },
     {
       "id": "bigfile",
-      "rank": 14,
+      "rank": 13,
       "prev": null,
       "total": 797,
       "items": {
@@ -151,7 +141,7 @@
     },
     {
       "id": "filekuki",
-      "rank": 15,
+      "rank": 14,
       "prev": null,
       "total": 796,
       "items": {
@@ -161,7 +151,7 @@
     },
     {
       "id": "filestar",
-      "rank": 16,
+      "rank": 15,
       "prev": null,
       "total": 703,
       "items": {
@@ -171,7 +161,7 @@
     },
     {
       "id": "geniefile",
-      "rank": 17,
+      "rank": 16,
       "prev": null,
       "total": 631,
       "items": {

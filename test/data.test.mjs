@@ -34,7 +34,7 @@ test("혜택 문구 규칙", () => {
 });
 
 test("다루지 않는 업체 검사", () => {
-  assert.equal(LIST_SIZE, 14);
+  assert.equal(LIST_SIZE, 16);
   const word = "가상의테스트업체";
   const extra = [[fnv(word), createHash("sha256").update(word).digest("hex").slice(0, 24), [...word].length]];
   assert.deepEqual(blockedLines(`첫 줄\n여기에 ${word} 있음`, extra), [2]);

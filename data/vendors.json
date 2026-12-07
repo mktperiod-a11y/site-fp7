@@ -262,30 +262,6 @@
     "domainYear": 2020
   },
   {
-    "id": "tple",
-    "name": "티플",
-    "status": "active",
-    "summary": "본인인증 보너스와 방송 콘텐츠 이벤트를 운영하는 서비스",
-    "url": "https://www.tple.co.kr/",
-    "playId": "kr.co.tple.downapp",
-    "benefits": [
-      {
-        "kind": "join",
-        "text": "본인인증 1,000B"
-      },
-      {
-        "kind": "event",
-        "text": "방송 100원 이용"
-      }
-    ],
-    "company": {
-      "name": "(주) 티플미디어",
-      "kcc": "제3-01-16-0032"
-    },
-    "checked": "2026-10-28",
-    "domainYear": 2007
-  },
-  {
     "id": "filemaru",
     "name": "파일마루",
     "status": "active",
