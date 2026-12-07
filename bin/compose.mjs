@@ -338,6 +338,7 @@ function headTags(page, meta, css, scripts = []) {
           h("meta", { name: "twitter:card", content: "summary_large_image" }),
         ]),
     h("meta", { name: "theme-color", content: "#ffffff" }),
+    page.path === "index.html" ? h("meta", { name: "naver-site-verification", content: "ea69178981d1c59b66d8968ac53814ef4bcfdb26" }) : null,
     // 파비콘: 구글 검색은 48px 배수 정사각형, 첫 화면의 rel=icon, 바뀌지 않는 주소를 본다. 루트 /favicon.ico도 둔다.
     ...(meta.style
       ? []

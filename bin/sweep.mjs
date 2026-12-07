@@ -39,7 +39,8 @@ const names = repoNames().filter((n) => n.length >= 4);
 const PATTERNS = [
   ["이메일", /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g],
   ["전화번호", /(?<![\d-])0(1[016789]|2|[3-6][1-5]|70)[-. ]?\d{3,4}[-. ]?\d{4}(?![\d-])/g],
-  ["확인 코드", /google-site-verification|naver-site-verification|msvalidate\.01|yandex-verification/gi],
+  // 네이버 서치어드바이저는 DNS 확인이 없어 소유자 결정으로 첫 화면 태그 한 줄만 허용한다(그 줄 밖의 확인 코드는 계속 막음).
+  ["확인 코드", /google-site-verification|naver-site-verification(?!",? content(?:=|: )"ea69178981d1c59b66d8968ac53814ef4bcfdb26")|msvalidate\.01|yandex-verification/gi],
   ["분석·광고 ID", /\bUA-\d{4,}-\d+\b|\bG-[A-Z0-9]{8,12}\b|\bGTM-[A-Z0-9]{5,}\b|ca-pub-\d{8,}/g],
 ];
 
