@@ -338,7 +338,15 @@ function headTags(page, meta, css, scripts = []) {
           h("meta", { name: "twitter:card", content: "summary_large_image" }),
         ]),
     h("meta", { name: "theme-color", content: "#ffffff" }),
-    meta.style ? null : h("link", { rel: "icon", href: page.url("assets/mark.svg"), type: "image/svg+xml" }),
+    // 파비콘: 구글 검색은 48px 배수 정사각형, 첫 화면의 rel=icon, 바뀌지 않는 주소를 본다. 루트 /favicon.ico도 둔다.
+    ...(meta.style
+      ? []
+      : [
+          h("link", { rel: "icon", href: page.url("favicon.ico"), sizes: "48x48" }),
+          h("link", { rel: "icon", href: page.url("assets/icon.svg"), type: "image/svg+xml" }),
+          h("link", { rel: "icon", href: page.url("assets/icon-192.png"), type: "image/png", sizes: "192x192" }),
+          h("link", { rel: "apple-touch-icon", href: page.url("assets/apple-touch-icon.png") }),
+        ]),
     css && h("link", { rel: "stylesheet", href: page.url(`assets/site.css?v=${css}`) }),
     ...(meta.js ?? []).map((src) => h("script", { src: page.url(src), defer: true })),
     ...(meta.style ?? []).map((t) => h("style", null, t)),
@@ -1389,7 +1397,8 @@ export function build() {
   mkdirSync(join(OUT, "assets/fonts"), { recursive: true });
   for (const f of fonts.files) copyFileSync(`assets/fonts/${f}`, join(OUT, "assets/fonts", f));
   copyFileSync("assets/fonts/LICENSE.txt", join(OUT, "assets/fonts/LICENSE.txt"));
-  for (const f of ["mark.svg", "share.png"]) if (existsSync(`assets/${f}`)) copyFileSync(`assets/${f}`, join(OUT, "assets", f));
+  for (const f of ["mark.svg", "icon.svg", "icon-192.png", "apple-touch-icon.png", "share.png"]) if (existsSync(`assets/${f}`)) copyFileSync(`assets/${f}`, join(OUT, "assets", f));
+  if (existsSync("assets/favicon.ico")) copyFileSync("assets/favicon.ico", join(OUT, "favicon.ico"));
   if (existsSync("assets/logo")) {
     mkdirSync(join(OUT, "assets/logo"), { recursive: true });
     for (const f of readdirSync("assets/logo")) {
