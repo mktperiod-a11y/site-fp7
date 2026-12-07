@@ -399,11 +399,17 @@ function header(page, current) {
   );
 }
 
-function footer() {
+function footer(page) {
   return h(
     "footer",
     { class: "footer" },
-    h("div", { class: "footer__inner wrap" }, h("span", null, "© 2026 FILEUP. All rights reserved."), h("span", null, "웹하드 선택을 위한 데이터 가이드")),
+    h(
+      "div",
+      { class: "footer__inner wrap" },
+      h("span", null, "© 2026 FILEUP. All rights reserved."),
+      h("a", { class: "footer__link", href: page.url("terms/") }, "이용약관·운영 원칙"),
+      h("span", { class: "footer__tag" }, "웹하드 선택을 위한 데이터 가이드"),
+    ),
     // 스크롤을 한 화면 넘게 내리면 src/top.js가 보여 준다(스크립트가 꺼져 있으면 숨은 채로 둔다).
     h(
       "a",
@@ -827,7 +833,7 @@ function homePage(ctx, css) {
         affiliate ? " 일부 바로가기는 제휴 링크예요." : "",
       ),
     ),
-    footer(),
+    footer(page),
   ];
 
   const ld = [
@@ -859,7 +865,7 @@ function sheet(page, current, eyebrow, titleText, sub, content, meta, css) {
       meta.hero ?? pagehead(eyebrow, titleText, sub),
       content,
     ),
-    footer(),
+    footer(page),
   ];
   return [page, doc(page, { ...meta, js: [...(meta.js ?? []), SCRIPTS.top.src] }, body, css)];
 }
@@ -1025,6 +1031,43 @@ function criteriaPage(ctx, css) {
     "순위는 절대적인 평가가 아닌 서비스 선택을 돕는 참고 자료입니다.",
     content,
     { title, description, js: [SCRIPTS.rail.src], ld: [faqLd(faq), crumbLd(page, [["순위 검증 가이드", "criteria/"]])] },
+    css,
+  );
+}
+
+const TERMS_DATE = "2026년 12월 7일";
+
+// 이용약관·운영 원칙. 사이트가 실제로 하는 일(공개 지표 비교, 외부 이동, 세션 저장소 한 값)만 적는다.
+const TERMS = [
+  ["사이트의 성격", "파일업은 국내 웹하드 서비스를 공개된 지표로 비교해 보여 주는 정보 사이트입니다. 파일을 올리거나 내려받는 기능, 회원가입, 결제는 제공하지 않으며, 특정 웹하드를 대신 운영하거나 판매를 대행하지 않습니다."],
+  ["순위와 혜택 정보", "순위는 웹 이용 순위, 앱 설치 수 같은 공개 지표와 운영 기준을 바탕으로 매일 다시 계산한 참고 자료입니다. 가입 혜택과 이벤트는 각 업체가 공개 페이지에 올린 문구를 옮긴 것이라 업체 사정에 따라 예고 없이 바뀌거나 끝날 수 있습니다. 요금과 혜택 조건은 가입 전에 공식 사이트에서 꼭 확인해 주세요."],
+  ["외부 사이트로 이동할 때", "사이트 확인 버튼은 각 업체의 공식 사이트로 연결됩니다. 이동한 뒤의 회원가입, 결제, 콘텐츠 이용은 그 업체와 이용자 사이의 일이며, 그 과정에서 입력하는 개인정보는 이동한 서비스의 개인정보처리방침과 이용약관을 따릅니다."],
+  ["개인정보와 브라우저 저장소", "파일업은 이름, 연락처, 계정 같은 개인정보를 받지 않고 쿠키, 방문 분석 도구, 광고 추적 코드를 쓰지 않습니다. 순위표 아래 다른 웹하드 목록을 펼친 상태를 기억하려고 브라우저 세션 저장소에 값 하나를 남기며, 이 값은 탭을 닫으면 지워지고 어디로도 보내지지 않습니다. 사이트를 호스팅하는 서비스는 보안과 운영을 위해 접속 기록을 따로 남길 수 있습니다."],
+  ["정보 수정과 제휴", "업체 정보는 매일 공식 페이지를 다시 확인해 고칩니다. 혜택이나 운영 정보가 바뀌면 공식 페이지에 올라온 내용을 기준으로 다음 갱신 때 반영되며, 잘못 옮겨진 내용은 확인되는 대로 바로잡습니다. 순위는 제휴 여부와 관계없이 같은 방식으로 계산합니다."],
+  ["이용할 때 지켜 주실 점", "자동화된 도구로 지나치게 많은 요청을 보내 운영을 방해하는 일, 페이지 내용을 바꿔 파일업의 정보처럼 다른 곳에 올리는 일, 이 사이트를 불법 콘텐츠 이용을 권하는 데 쓰는 일은 삼가 주세요."],
+  ["콘텐츠 이용", "파일업이 작성한 글과 정리 방식의 권리는 파일업에 있습니다. 출처와 링크를 밝힌 짧은 인용은 괜찮지만, 전체를 옮기거나 상업적으로 다시 배포하는 것은 삼가 주세요. 업체 이름과 로고의 권리는 각 업체에 있으며, 업체를 알아보기 쉽게 하는 데에만 씁니다."],
+  ["운영의 변경과 중단", "순위 계산 방식, 다루는 업체, 페이지 구성은 더 정확한 정보를 위해 바뀔 수 있습니다. 공개 지표를 받지 못하거나 호스팅 점검이 있으면 갱신이 늦어지거나 잠시 접속이 어려울 수 있습니다."],
+  ["책임의 범위", "파일업은 정보를 정확하게 옮기려 노력하지만, 업체가 바꾼 내용이 바로 반영되지 않을 수 있습니다. 외부 서비스를 이용하며 생긴 문제는 그 업체의 정책과 고객센터를 통해 해결해야 하며, 파일업은 이에 대한 책임을 지기 어렵습니다."],
+  ["안내의 변경", `이 안내는 운영 방식이 바뀌면 함께 고치고, 고친 날짜를 페이지 위에 적어 둡니다. 지금 안내는 ${TERMS_DATE}부터 적용합니다.`],
+];
+
+function termsPage(css) {
+  const page = new Page("terms/index.html");
+  const title = `이용약관·운영 원칙: 정보 수정, 제휴, 개인정보 안내 | ${BRAND}`;
+  const description = "파일업이 웹하드 순위와 혜택 정보를 다루는 원칙을 정리했어요. 외부 사이트로 이동할 때의 개인정보, 브라우저 저장소, 정보 수정과 제휴에 관한 안내를 확인해 보세요.";
+  const content = h(
+    "ol",
+    { class: "cards cards--doc" },
+    TERMS.map(([name, line], i) => h("li", { class: "card" }, h("b", { class: "card__label" }, String(i + 1).padStart(2, "0")), h("h2", { class: "card__title" }, name), h("p", { class: "card__text" }, line))),
+  );
+  return sheet(
+    page,
+    null,
+    "TERMS & POLICY",
+    "이용약관·운영 원칙",
+    `파일업을 이용하기 전에 알아 두시면 좋은 원칙과 정보 처리 방식입니다. 시행일 ${TERMS_DATE}.`,
+    content,
+    { title, description, ld: [crumbLd(page, [["이용약관·운영 원칙", "terms/"]])] },
     css,
   );
 }
@@ -1241,6 +1284,7 @@ export function build() {
     benefitsPage(ctx, "x"),
     ...ctx.deals.map((p) => dealPage(ctx, p, "x")),
     criteriaPage(ctx, "x"),
+    termsPage("x"),
     ...ctx.vendors.map((v) => detailPage(ctx, v, "x")),
   ];
   const textForFonts = draft.map(([, html]) => html.replace(/<[^>]+>/g, " ")).join("") + "0123456789▲▼-·→©";
@@ -1266,6 +1310,7 @@ export function build() {
     benefitsPage(ctx, cssHash),
     ...ctx.deals.map((p) => dealPage(ctx, p, cssHash)),
     criteriaPage(ctx, cssHash),
+    termsPage(cssHash),
     ...ctx.vendors.map((v) => detailPage(ctx, v, cssHash)),
     notFound(cssHash),
   ];
@@ -1282,6 +1327,7 @@ export function build() {
       ["benefits/", date],
       ...ctx.deals.map((p) => [`benefits/${p.id}/`, date]),
       ["criteria/", null],
+      ["terms/", null],
       ...ctx.vendors.map((v) => [`webhard/${v.id}/`, date]),
     ];
     writeOut(
@@ -1309,6 +1355,7 @@ export function build() {
       "- [혜택별 추천](benefits/): 상위 10곳의 가입 혜택과 이벤트",
       ...ctx.deals.map((p) => `- [${p.title}](benefits/${p.id}/): 조건에 맞는 ${p.list.length}곳`),
       "- [순위 검증 가이드](criteria/): 순위 항목과 자주 묻는 질문",
+      "- [이용약관·운영 원칙](terms/): 정보 수정·제휴와 개인정보 안내",
       ...ctx.vendors.map((v) => `- [${v.name}](webhard/${v.id}/): ${v.name} 순위와 가입 혜택`),
       ...(date
         ? ["", `## 이번 주 순위 (${date})`, "", ...ctx.top.map((e, i) => `${i + 1}. ${ctx.byId[e.id].name}: ${fmtPoints(e.total, decimals)}점 / ${fmtPoints(scale, 0)}점`)]
