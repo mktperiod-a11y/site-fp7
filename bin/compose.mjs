@@ -651,7 +651,7 @@ function homePage(ctx, css) {
   const rows = withPrevPublic(ctx);
   const date = week?.date ?? null;
   const names = rows.slice(0, 3).map((e) => ctx.byId[e.id].name);
-  const title = date ? `${monthLabel(date)} 웹하드 순위 TOP 10과 가입 혜택 비교 | ${BRAND}` : `웹하드 순위와 가입 혜택 비교 | ${BRAND}`;
+  const title = date ? `웹하드 가입 혜택 알아보기, ${monthLabel(date)} 순위 TOP 10 | ${BRAND}` : `웹하드 가입 혜택 알아보기, 순위 TOP 10 비교 | ${BRAND}`;
   const description = date
     ? `${monthLabel(date)} 웹하드 순위를 공개 지표로 매주 새로 매겼어요. ${names.join(", ")} 등 상위 10곳의 총점과 가입 혜택, 이벤트를 한눈에 비교해 보세요.`
     : "웹하드 순위를 공개 지표로 매주 새로 매겨요. 상위 10곳의 총점과 가입 혜택, 이벤트를 한눈에 비교해 보세요.";
