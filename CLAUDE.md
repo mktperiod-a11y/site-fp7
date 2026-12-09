@@ -20,7 +20,7 @@
 
 ## 폴더
 
-- `data/vendors.json` 업체 목록. `status`는 `active` / `pending` / `excluded`(계산·화면 모두 제외). `summary`는 순위표 설명 한 줄(없으면 생략). `company`(`name` 운영사, `bizNo` 사업자등록번호, `kcc` 부가통신사업자 등록번호)와 `checked`(혜택·업체 정보 갱신일)는 혜택 수집이 채운다. 대표자 이름은 넣지 않는다. `domainYear`는 공식 주소 도메인의 등록 연도(RDAP 공개 기록, 업체 페이지 소개 카드에 "도메인 등록"으로 표시). 서비스 시작일로 바꿔 쓰지 않는다. 수집으로 못 읽은 업체는 공개 자료(공식 사이트·앱 등록정보)로 확인해 `company.src`에 출처를 적어 넣고, 혜택 수집은 이 값을 지우지 않는다.
+- `data/vendors.json` 업체 목록. `status`는 `active` / `pending` / `excluded`(계산·화면 모두 제외). `go`는 사이트 확인이 보내는 제휴 주소(없으면 `url`, 수집은 계속 `url`을 쓴다), `affiliate`면 링크에 sponsored와 첫 화면 제휴 링크 안내가 붙는다. `summary`는 순위표 설명 한 줄(없으면 생략). `company`(`name` 운영사, `bizNo` 사업자등록번호, `kcc` 부가통신사업자 등록번호)와 `checked`(혜택·업체 정보 갱신일)는 혜택 수집이 채운다. 대표자 이름은 넣지 않는다. `domainYear`는 공식 주소 도메인의 등록 연도(RDAP 공개 기록, 업체 페이지 소개 카드에 "도메인 등록"으로 표시). 서비스 시작일로 바꿔 쓰지 않는다. 수집으로 못 읽은 업체는 공개 자료(공식 사이트·앱 등록정보)로 확인해 `company.src`에 출처를 적어 넣고, 혜택 수집은 이 값을 지우지 않는다.
 - `data/metrics.json` 날짜별 지표(`web` 웹 순위, `webPrior` 4주 전 웹 순위, `perkJoin` 확인된 가입 혜택 크기, `perkEvents` 확인된 이벤트 수, `installs`, `installsText`, `ratings`, `score`, 못 받아 이전 값을 쓴 항목은 `carried`). 최근 90회까지 둔다. 예전 기록의 `search`·`searchPrior`는 더 쓰지 않는다.
 - `data/ranking.json` 날짜별 순위(최근 90회). `entries[]`: `id`, `rank`, `total`, `items`(항목별 점수), `star`, `mix`(다음 주 계산에 쓰는 반올림 전 항목 값). `items` 합 = `total`.
 - `data/baseline.json` 첫 계산 결과. "기본 값으로 돌려줘"면 이 내용으로 `ranking.json`을 되돌린다.

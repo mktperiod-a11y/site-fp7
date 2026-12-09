@@ -33,6 +33,7 @@ test("공개 수와 이동 페이지", () => {
     assert.match(page, /noindex,nofollow/);
     const v = vendors.find((x) => x.id === id);
     assert.ok(!page.includes(v.url), "공식 주소가 그대로 들어 있음");
+    if (v.go) assert.ok(!page.includes(v.go), "제휴 주소가 그대로 들어 있음");
   }
 });
 

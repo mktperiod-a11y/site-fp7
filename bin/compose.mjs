@@ -1348,10 +1348,12 @@ function detailPage(ctx, v, css) {
 
 function goPage(v) {
   const page = new Page(`go/${v.id}/index.html`);
-  const code = Buffer.from(v.url).toString("base64").split("").reverse().join("");
-  const script = `location.replace(atob("${code}".split("").reverse().join("")));`;
+  // 제휴 주소(go)가 있으면 그 주소로 보낸다. 업체가 준 중간 주소가 본 사이트로 다시 넘겨준다.
+  const code = Buffer.from(v.go ?? v.url).toString("base64").split("").reverse().join("");
+  // 주소는 속성에 두고 스크립트는 모든 이동 페이지가 같은 한 줄을 쓴다(긴 주소도 줄 길이 제한 안에 들어간다).
+  const script = 'const t=document.querySelector("[data-to]").dataset.to;location.replace(atob(t.split("").reverse().join("")));';
   const body = [
-    h("main", { class: "jump" }, h("p", { class: "jump__text" }, `${v.name}로 이동하고 있어요.`), h("noscript", null, h("p", { class: "jump__text" }, "자바스크립트를 켜면 바로 이동해요."))),
+    h("main", { class: "jump", "data-to": code }, h("p", { class: "jump__text" }, `${v.name}로 이동하고 있어요.`), h("noscript", null, h("p", { class: "jump__text" }, "자바스크립트를 켜면 바로 이동해요."))),
     h("script", null, script),
   ];
   return [page, doc(page, { title: `${v.name}로 이동 | ${BRAND}`, robots: "noindex,nofollow" }, body, null, [script])];

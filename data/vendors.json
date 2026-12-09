@@ -5,6 +5,8 @@
     "status": "active",
     "summary": "다양한 장르와 PC·모바일 이용 환경을 함께 살펴보기 좋은 종합 서비스",
     "url": "https://new.ondisk.co.kr/",
+    "go": "https://ondisk.co.kr/mbridge.php?iw=md&inpid=fileup&j=2",
+    "affiliate": true,
     "playId": "com.ondisk.mobile4v18M",
     "iosId": "1536892993",
     "benefits": [
@@ -32,6 +34,8 @@
     "status": "active",
     "summary": "직관적인 카테고리와 콘텐츠 탐색 흐름을 갖춘 서비스",
     "url": "https://kdisk.co.kr/",
+    "go": "https://kdisk.co.kr/mbridge.php?iw=md&inpid=fileup&j=2",
+    "affiliate": true,
     "playId": "com.kdisk.mobileapp5",
     "iosId": "1492405942",
     "benefits": [
