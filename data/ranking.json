@@ -12355,6 +12355,343 @@
         }
       ],
       "waiting": []
+    },
+    {
+      "date": "2026-12-10",
+      "scale": 1000,
+      "decimals": 0,
+      "keys": [
+        "web",
+        "web_trend",
+        "perks",
+        "downloads"
+      ],
+      "entries": [
+        {
+          "id": "ondisk",
+          "rank": 1,
+          "prev": 1,
+          "total": 872,
+          "items": {
+            "web": 350,
+            "web_trend": 180,
+            "perks": 192,
+            "downloads": 150
+          },
+          "star": 4.8,
+          "mix": {
+            "web": 0.35,
+            "web_trend": 0.18059603266469923,
+            "perks": 0.19170764519890726,
+            "downloads": 0.15
+          }
+        },
+        {
+          "id": "kdisk",
+          "rank": 2,
+          "prev": 2,
+          "total": 845,
+          "items": {
+            "web": 282,
+            "web_trend": 250,
+            "perks": 192,
+            "downloads": 121
+          },
+          "star": 4.8,
+          "mix": {
+            "web": 0.2823854632364796,
+            "web_trend": 0.24999999993753533,
+            "perks": 0.19170764519890726,
+            "downloads": 0.12067341328048889
+          }
+        },
+        {
+          "id": "filesun",
+          "rank": 3,
+          "prev": 3,
+          "total": 710,
+          "items": {
+            "web": 285,
+            "web_trend": 137,
+            "perks": 140,
+            "downloads": 148
+          },
+          "star": 4.6,
+          "mix": {
+            "web": 0.28517178758185796,
+            "web_trend": 0.13713728641688822,
+            "perks": 0.14041248203928397,
+            "downloads": 0.14767357457091074
+          }
+        },
+        {
+          "id": "wedisk",
+          "rank": 4,
+          "prev": 4,
+          "total": 700,
+          "items": {
+            "web": 190,
+            "web_trend": 218,
+            "perks": 160,
+            "downloads": 132
+          },
+          "star": 4.6,
+          "mix": {
+            "web": 0.19004358059325727,
+            "web_trend": 0.21841977084660094,
+            "perks": 0.15993778946076592,
+            "downloads": 0.13164807852813268
+          }
+        },
+        {
+          "id": "bigfile",
+          "rank": 5,
+          "prev": 5,
+          "total": 698,
+          "items": {
+            "web": 190,
+            "web_trend": 234,
+            "perks": 154,
+            "downloads": 120
+          },
+          "star": 4.5,
+          "mix": {
+            "web": 0.1902987695728009,
+            "web_trend": 0.23396995067154835,
+            "perks": 0.1538015388582366,
+            "downloads": 0.11962747816936771
+          }
+        },
+        {
+          "id": "filemong",
+          "rank": 6,
+          "prev": 8,
+          "total": 626,
+          "items": {
+            "web": 185,
+            "web_trend": 133,
+            "perks": 172,
+            "downloads": 136
+          },
+          "star": 4.4,
+          "mix": {
+            "web": 0.1852594565204527,
+            "web_trend": 0.13312344394423037,
+            "perks": 0.1719905353506011,
+            "downloads": 0.1358048877133696
+          }
+        },
+        {
+          "id": "filekuki",
+          "rank": 7,
+          "prev": 7,
+          "total": 607,
+          "items": {
+            "web": 137,
+            "web_trend": 178,
+            "perks": 172,
+            "downloads": 120
+          },
+          "star": 4.4,
+          "mix": {
+            "web": 0.1373680166032218,
+            "web_trend": 0.17745451145178298,
+            "perks": 0.1719905353506011,
+            "downloads": 0.11995665028279048
+          }
+        },
+        {
+          "id": "filejo",
+          "rank": 8,
+          "prev": 6,
+          "total": 592,
+          "items": {
+            "web": 280,
+            "web_trend": 51,
+            "perks": 124,
+            "downloads": 137
+          },
+          "star": 4.4,
+          "mix": {
+            "web": 0.2798885242404827,
+            "web_trend": 0.05133841368444464,
+            "perks": 0.12354668647094405,
+            "downloads": 0.13735415589248395
+          }
+        },
+        {
+          "id": "filenori",
+          "rank": 9,
+          "prev": 10,
+          "total": 575,
+          "items": {
+            "web": 187,
+            "web_trend": 104,
+            "perks": 160,
+            "downloads": 124
+          },
+          "star": 4.4,
+          "mix": {
+            "web": 0.18673499577409625,
+            "web_trend": 0.10447149878865288,
+            "perks": 0.15993778946076592,
+            "downloads": 0.1238384421617701
+          }
+        },
+        {
+          "id": "geniefile",
+          "rank": 10,
+          "prev": 9,
+          "total": 571,
+          "items": {
+            "web": 130,
+            "web_trend": 203,
+            "perks": 140,
+            "downloads": 98
+          },
+          "star": 4.4,
+          "mix": {
+            "web": 0.1298382361558249,
+            "web_trend": 0.20276377926181088,
+            "perks": 0.14041248203928397,
+            "downloads": 0.09834640951988065
+          }
+        },
+        {
+          "id": "filebogo",
+          "rank": 11,
+          "prev": 11,
+          "total": 475,
+          "items": {
+            "web": 133,
+            "web_trend": 98,
+            "perks": 112,
+            "downloads": 132
+          },
+          "star": 4.2,
+          "mix": {
+            "web": 0.13327379605391682,
+            "web_trend": 0.09750406394513039,
+            "perks": 0.11148083057601525,
+            "downloads": 0.13242638059878
+          }
+        },
+        {
+          "id": "yesfile",
+          "rank": 12,
+          "prev": 12,
+          "total": 462,
+          "items": {
+            "web": 138,
+            "web_trend": 66,
+            "perks": 112,
+            "downloads": 146
+          },
+          "star": 4.2,
+          "mix": {
+            "web": 0.13843720954491862,
+            "web_trend": 0.06553115172586783,
+            "perks": 0.11148083057601525,
+            "downloads": 0.14627069884214847
+          }
+        },
+        {
+          "id": "todisk",
+          "rank": 13,
+          "prev": 13,
+          "total": 453,
+          "items": {
+            "web": 188,
+            "web_trend": 143,
+            "perks": 0,
+            "downloads": 122
+          },
+          "star": 4.2,
+          "mix": {
+            "web": 0.18787681393365901,
+            "web_trend": 0.1437092848780352,
+            "perks": 0,
+            "downloads": 0.12183678078798009
+          }
+        },
+        {
+          "id": "filemaru",
+          "rank": 14,
+          "prev": 15,
+          "total": 338,
+          "items": {
+            "web": 134,
+            "web_trend": 70,
+            "perks": 0,
+            "downloads": 134
+          },
+          "star": 4,
+          "mix": {
+            "web": 0.13380144871730348,
+            "web_trend": 0.06994519697192585,
+            "perks": 0,
+            "downloads": 0.13407904833524897
+          }
+        },
+        {
+          "id": "filestar",
+          "rank": 15,
+          "prev": 14,
+          "total": 337,
+          "items": {
+            "web": 62,
+            "web_trend": 15,
+            "perks": 154,
+            "downloads": 106
+          },
+          "star": 4,
+          "mix": {
+            "web": 0.061735911266092895,
+            "web_trend": 0.015618314030722131,
+            "perks": 0.15375428856522236,
+            "downloads": 0.10580862375582151
+          }
+        },
+        {
+          "id": "filecity",
+          "rank": 16,
+          "prev": 16,
+          "total": 310,
+          "items": {
+            "web": 81,
+            "web_trend": 41,
+            "perks": 81,
+            "downloads": 107
+          },
+          "star": 4,
+          "mix": {
+            "web": 0.0814407897060031,
+            "web_trend": 0.04056808935947712,
+            "perks": 0.0814611973404078,
+            "downloads": 0.10673036892346696
+          }
+        },
+        {
+          "id": "ssadafile",
+          "rank": 17,
+          "prev": 17,
+          "total": 271,
+          "items": {
+            "web": 27,
+            "web_trend": 0,
+            "perks": 110,
+            "downloads": 134
+          },
+          "star": 3.9,
+          "mix": {
+            "web": 0.026600275407419844,
+            "web_trend": 0,
+            "perks": 0.11015762965199104,
+            "downloads": 0.134392808294131
+          }
+        }
+      ],
+      "waiting": []
     }
   ]
 }
