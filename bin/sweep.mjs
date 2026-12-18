@@ -43,6 +43,8 @@ const PATTERNS = [
   ["확인 코드", /google-site-verification|naver-site-verification(?!",? content(?:=|: )"ea69178981d1c59b66d8968ac53814ef4bcfdb26")|msvalidate\.01|yandex-verification/gi],
   ["분석·광고 ID", /\bUA-\d{4,}-\d+\b|\bG-[A-Z0-9]{8,12}\b|\bGTM-[A-Z0-9]{5,}\b|ca-pub-\d{8,}/g],
 ];
+// 이 사이트의 방문 통계 측정 ID(기본값과 배포 설정 GA_ID)만 허용한다. 다른 분석·광고 ID는 계속 막는다.
+const OWN_IDS = new Set(["G-MY423C23TK", process.env.GA_ID].filter(Boolean));
 
 function scanText(where, text, { patterns = true } = {}) {
   const lower = text.toLowerCase();
@@ -55,6 +57,7 @@ function scanText(where, text, { patterns = true } = {}) {
     for (const [label, re] of PATTERNS) {
       for (const m of line.matchAll(re)) {
         if (label === "이메일" && m[0].toLowerCase() === BOT) continue;
+        if (label === "분석·광고 ID" && OWN_IDS.has(m[0])) continue;
         report(`${where}:${i + 1}`, label);
       }
     }

@@ -44,7 +44,7 @@ test("결과물에 내부 파일·주석·자리표시가 없다", () => {
     if (!/\.(html|css|txt|xml)$/.test(f)) continue;
     const text = readFileSync(f, "utf8");
     assert.ok(!text.includes("<!--"), `HTML 주석 ${rel}`);
-    assert.ok(!text.includes("/*"), `CSS 주석 ${rel}`);
+    assert.ok(!/(?<!\/)\/\*/.test(text), `CSS 주석 ${rel}`);
     assert.ok(!text.includes(PLACEHOLDER), `자리표시 ${rel}`);
     text.split("\n").forEach((line, i) => assert.ok(cols(line) <= 140, `줄 길이 ${rel}:${i + 1} (${cols(line)})`));
   }
@@ -124,4 +124,50 @@ test("사이트 확인 링크는 모두 이동 페이지가 있다(공식 주소
       }
     }
   }
+});
+
+test("방문 통계는 자기 도메인 빌드에만 붙고 이동 페이지에는 없다", () => {
+  const home = readFileSync(join(custom, "index.html"), "utf8");
+  const head = home.slice(0, home.indexOf("</head>")).replace(/\s+/g, " ");
+  assert.ok(head.indexOf("assets/ga.js") > head.indexOf("</title>"), "통계 스크립트가 제목 뒤에 없음");
+  assert.match(head, /data-id="G-[A-Z0-9]+"/);
+  assert.match(head, /data-host="example\.org"/);
+  assert.match(head, /script-src 'self' https:\/\/www\.googletagmanager\.com/);
+  assert.match(head, /connect-src https:\/\/\*\.google-analytics\.com/);
+  assert.ok(!/googletagmanager\.com\/gtm\.js|GTM-/.test(home), "GTM 컨테이너가 들어감");
+  assert.ok(existsSync(join(custom, "assets", "ga.js")));
+  for (const id of readdirSync(join(custom, "go"))) {
+    const page = readFileSync(join(custom, "go", id, "index.html"), "utf8");
+    assert.ok(!page.includes("ga.js") && !page.includes("google"), `go/${id}/에 통계가 붙음`);
+  }
+  for (const dir of [hosted, local]) {
+    for (const f of walk(dir).filter((x) => x.endsWith(".html"))) assert.ok(!readFileSync(f, "utf8").includes("ga.js"), `${f.slice(dir.length)}: 운영 밖 빌드에 통계`);
+    assert.ok(!existsSync(join(dir, "assets", "ga.js")));
+  }
+});
+
+test("바로가기 링크는 모두 go_service 매개변수를 가진다", () => {
+  const places = new Set(["ranking_list", "others_list", "benefit_card", "deal_card", "detail_box"]);
+  let n = 0;
+  for (const f of walk(custom).filter((x) => x.endsWith(".html"))) {
+    const html = readFileSync(f, "utf8").replace(/\n\s*/g, " ");
+    for (const [tag] of html.matchAll(/<a [^>]*href="[^"]*go\/[^"]+\/"[^>]*>/g)) {
+      n++;
+      const id = tag.match(/href="[^"]*go\/([^/"]+)\/"/)[1];
+      assert.match(tag, new RegExp(`data-go="${id}"`), tag);
+      assert.ok(places.has(tag.match(/data-place="([^"]+)"/)?.[1]), tag);
+      assert.match(tag, /data-link="(affiliate|normal)"/, tag);
+      const rank = tag.match(/data-rank="([^"]+)"/)?.[1];
+      if (rank !== undefined) assert.ok(Number(rank) >= 1 && Number(rank) <= 10, tag);
+    }
+  }
+  assert.ok(n > 0);
+});
+
+test("개인정보처리방침 페이지가 있고 모든 페이지 바닥글에서 이어진다", () => {
+  assert.ok(existsSync(join(custom, "privacy", "index.html")));
+  for (const f of ["index.html", "benefits/index.html", "criteria/index.html", "terms/index.html"]) {
+    assert.match(readFileSync(join(custom, f), "utf8"), /href="[^"]*privacy\/"/, f);
+  }
+  assert.match(readFileSync(join(custom, "sitemap.xml"), "utf8"), /privacy\//);
 });

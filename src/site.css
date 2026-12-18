@@ -1047,12 +1047,18 @@ a:focus-visible {
   gap: 10px;
 }
 
-/* 이용약관 링크: 글자는 작게, 누르는 영역은 44px */
+/* 이용약관·개인정보처리방침 링크: 글자는 작게, 누르는 영역은 44px */
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: -14px 0 -14px auto;
+}
+
 .footer__link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  margin: -14px 0 -14px auto;
   padding: 0 6px;
   border-radius: var(--radius-btn);
   color: var(--text);
@@ -2316,7 +2322,7 @@ a:focus-visible {
     gap: 0;
   }
 
-  .footer__link {
+  .footer__links {
     order: 3;
     margin: 4px 0 -12px -6px;
   }

@@ -7,7 +7,7 @@ import { blockedLines } from "./guard.mjs";
 export const PLACEHOLDER = "https://e097fv9iz.invalid";
 const BRAND = "파일업";
 const SCRIPTS = Object.fromEntries(
-  ["board", "clock", "rail", "top"].map((name) => {
+  ["board", "clock", "rail", "top", "ga"].map((name) => {
     const text = readFileSync(`src/${name}.js`, "utf8");
     return [name, { text, src: `assets/${name}.js?v=${createHash("sha256").update(text).digest("hex").slice(0, 10)}` }];
   }),
@@ -18,6 +18,15 @@ const DATA = process.env.DATA_DIR || "data";
 const OUT = process.env.OUT_DIR || "_site";
 const SITE = (process.env.SITE_URL || PLACEHOLDER).replace(/\/+$/, "");
 const ABSOLUTE = !/\.github\.io$/i.test(new URL(SITE).hostname);
+// 방문 통계는 자기 도메인으로 게시할 때만 붙인다(자리표시·github.io 빌드에는 넣지 않는다).
+// 측정 ID는 배포 설정(GA_ID)에서 받고, 없으면 기본 ID를 쓴다.
+const GA_ID = process.env.GA_ID || "G-MY423C23TK";
+const GA = ABSOLUTE && SITE !== PLACEHOLDER ? { id: GA_ID, host: new URL(SITE).hostname } : null;
+const GA_HOSTS = {
+  script: "https://www.googletagmanager.com",
+  connect: "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+  img: "https://*.google-analytics.com https://*.googletagmanager.com",
+};
 
 export function cols(s) {
   let n = 0;
@@ -299,20 +308,26 @@ const LOST_STYLE = [
 ];
 
 function headTags(page, meta, css, scripts = []) {
+  // 이동 페이지(go/)에는 통계를 붙이지 않는다. 바로가기 클릭은 누른 페이지에서 한 번만 센다.
+  const ga = GA && !meta.noStats ? GA : null;
+  const selfScript = Boolean(meta.js || ga);
   const csp = [
     "default-src 'none'",
-    "img-src 'self'",
+    ga ? `img-src 'self' ${GA_HOSTS.img}` : "img-src 'self'",
+    ga ? `connect-src ${GA_HOSTS.connect}` : null,
     meta.style
       ? `style-src 'self' ${meta.style.map((t) => `'sha256-${createHash("sha256").update(t).digest("base64")}'`).join(" ")}`
       : "style-src 'self'",
     "font-src 'self'",
-    scripts.length || meta.js
-      ? `script-src ${[...(meta.js ? ["'self'"] : []), ...scripts.map((s) => `'sha256-${createHash("sha256").update(s).digest("base64")}'`)].join(" ")}`
+    scripts.length || selfScript
+      ? `script-src ${[...(selfScript ? ["'self'"] : []), ...(ga ? [GA_HOSTS.script] : []), ...scripts.map((s) => `'sha256-${createHash("sha256").update(s).digest("base64")}'`)].join(" ")}`
       : "script-src 'none'",
     "base-uri 'none'",
     "form-action 'none'",
     "object-src 'none'",
-  ].join("; ");
+  ]
+    .filter(Boolean)
+    .join("; ");
   const canonicalTarget = page.path.replace(/index\.html$/, "");
   return [
     h("meta", { charset: "utf-8" }),
@@ -320,6 +335,7 @@ function headTags(page, meta, css, scripts = []) {
     h("meta", { "http-equiv": "Content-Security-Policy", content: csp }),
     h("meta", { name: "referrer", content: "no-referrer" }),
     h("title", null, meta.title),
+    ga ? h("script", { src: page.url(SCRIPTS.ga.src), async: true, "data-id": ga.id, "data-host": ga.host }) : null,
     meta.description && h("meta", { name: "description", content: meta.description }),
     h("meta", { name: "robots", content: meta.robots ?? "index,follow,max-image-preview:large" }),
     meta.robots ? null : h("link", { rel: "canonical", href: ABSOLUTE ? page.abs(canonicalTarget) : "./" }),
@@ -416,7 +432,12 @@ function footer(page) {
       "div",
       { class: "footer__inner wrap" },
       h("span", null, "© 2026 FILEUP. All rights reserved."),
-      h("a", { class: "footer__link", href: page.url("terms/") }, "이용약관·운영 원칙"),
+      h(
+        "nav",
+        { class: "footer__links", "aria-label": "사이트 안내" },
+        h("a", { class: "footer__link", href: page.url("terms/") }, "이용약관·운영 원칙"),
+        h("a", { class: "footer__link", href: page.url("privacy/") }, "개인정보처리방침"),
+      ),
       h("span", { class: "footer__tag" }, "웹하드 선택을 위한 데이터 가이드"),
     ),
     // 스크롤을 한 화면 넘게 내리면 src/top.js가 보여 준다(스크립트가 꺼져 있으면 숨은 채로 둔다).
@@ -553,8 +574,17 @@ function perkTexts(v) {
   return { join, event, all: list.map((b) => b.text) };
 }
 
-function goAttrs(v) {
-  return { target: "_blank", rel: v.affiliate ? "noopener noreferrer sponsored nofollow" : "noopener noreferrer nofollow" };
+// 바로가기 클릭은 src/ga.js가 이 data 속성을 읽어 go_service 이벤트 한 번으로 보낸다(이동 페이지에서는 보내지 않는다).
+// place는 버튼 자리, rank는 그 자리에 순위가 보일 때만 붙인다.
+function goAttrs(v, place, rank = null) {
+  return {
+    target: "_blank",
+    rel: v.affiliate ? "noopener noreferrer sponsored nofollow" : "noopener noreferrer nofollow",
+    "data-go": v.id,
+    "data-place": place,
+    "data-rank": rank === null || rank === undefined ? null : String(rank),
+    "data-link": v.affiliate ? "affiliate" : "normal",
+  };
 }
 
 function withPrevPublic(ctx) {
@@ -659,7 +689,7 @@ function homePage(ctx, css) {
 
   const arrow = (d) => h("svg", { class: "entry__icon", viewBox: "0 0 16 16", width: "14", height: "14", "aria-hidden": "true" }, h("path", { d, fill: "none", stroke: "currentColor", "stroke-width": "1.8", "stroke-linecap": "round", "stroke-linejoin": "round" }));
   // 줄의 로고·이름·혜택·버튼. 순위표 줄과 공개 순위 밖 업체 줄이 같이 쓴다.
-  const rowParts = (v) => {
+  const rowParts = (v, place, rank = null) => {
     const perks = perkTexts(v);
     const perkRows = [
       ["join", "가입 혜택", perks.join[0]],
@@ -695,7 +725,7 @@ function homePage(ctx, css) {
           v.url
             ? h(
                 "a",
-                { class: "entry__go", href: page.url(`go/${v.id}/`), ...goAttrs(v) },
+                { class: "entry__go", href: page.url(`go/${v.id}/`), ...goAttrs(v, place, rank) },
                 h("span", { class: "sr-only" }, `${v.name} `),
                 h("span", { class: "entry__face" }, "사이트 확인", arrow("M6 4l4 4-4 4")),
               )
@@ -718,7 +748,7 @@ function homePage(ctx, css) {
       "li",
       { class: `entry${top ? " entry--top" : ""}${[...v.name].length > 8 ? " entry--long" : ""}` },
       h("div", { class: "entry__rank" }, h("span", { class: "entry__num" }, h("span", { class: "sr-only" }, "순위 "), String(e.rank)), move(e)),
-      ...rowParts(v),
+      ...rowParts(v, "ranking_list", e.rank),
       h(
         "div",
         { class: "entry__score" },
@@ -736,7 +766,7 @@ function homePage(ctx, css) {
   // 순서로 숨긴 순위가 드러나지 않게 가나다순으로 둔다.
   const shown = new Set(rows.map((e) => e.id));
   const others = ctx.vendors.filter((v) => !shown.has(v.id)).sort((a, b) => a.name.localeCompare(b.name, "ko"));
-  const otherRow = (v) => h("li", { class: "entry entry--other" }, h("div", { class: "entry__rank" }, h("span", { class: "entry__num entry__num--none", "aria-hidden": "true" }, "-")), ...rowParts(v));
+  const otherRow = (v) => h("li", { class: "entry entry--other" }, h("div", { class: "entry__rank" }, h("span", { class: "entry__num entry__num--none", "aria-hidden": "true" }, "-")), ...rowParts(v, "others_list"));
 
   const changed = ctx.prevWeek ? rows.filter((e) => e.prevPublic !== e.rank).length : null;
   const stats = [
@@ -923,7 +953,7 @@ function benefitsPage(ctx, css) {
       rest.length
         ? h("ul", { class: "card__perks", "aria-label": "함께 진행 중인 혜택" }, rest.map((t) => h("li", null, h("span", { class: "perk-chip perk-chip--event" }, giftIcon(), h("span", { class: "perk-chip__text" }, t)))))
         : h("p", { class: "card__text card__text--none" }, "다른 혜택은 공식 사이트에서 확인하세요."),
-      v.url ? h("a", { class: "card__go", href: page.url(`go/${v.id}/`), ...goAttrs(v) }, h("span", { class: "sr-only" }, `${v.name} `), "공식 사이트") : null,
+      v.url ? h("a", { class: "card__go", href: page.url(`go/${v.id}/`), ...goAttrs(v, "benefit_card", top.has(v.id) ? order.get(v.id) : null) }, h("span", { class: "sr-only" }, `${v.name} `), "공식 사이트") : null,
     );
   });
   const content = [
@@ -953,7 +983,7 @@ function dealPage(ctx, p, css) {
       rest.length
         ? h("ul", { class: "card__perks", "aria-label": "함께 진행 중인 혜택" }, rest.map((t) => h("li", null, h("span", { class: "perk-chip perk-chip--event" }, giftIcon(), h("span", { class: "perk-chip__text" }, t)))))
         : h("p", { class: "card__text card__text--none" }, "다른 혜택은 공식 사이트에서 확인하세요."),
-      v.url ? h("a", { class: "card__go", href: page.url(`go/${v.id}/`), ...goAttrs(v) }, h("span", { class: "sr-only" }, `${v.name} `), "공식 사이트") : null,
+      v.url ? h("a", { class: "card__go", href: page.url(`go/${v.id}/`), ...goAttrs(v, "deal_card", place(rank) ? rank : null) }, h("span", { class: "sr-only" }, `${v.name} `), "공식 사이트") : null,
     ),
   );
   const content = [h("nav", { class: "sheet__chips", "aria-label": "조건별 웹하드" }, chips(page, ctx, p.id)), h("ul", { class: "cards" }, cards)];
@@ -1044,7 +1074,7 @@ function criteriaPage(ctx, css) {
   );
 }
 
-const TERMS_DATE = "2026년 12월 7일";
+const TERMS_DATE = "2026년 12월 18일";
 
 // 이용약관·운영 원칙. 사이트가 실제로 하는 일(공개 지표 비교, 외부 이동, 세션 저장소 한 값)만 적는다.
 // 카드마다 제목, 첫 문장, 점 목록, (있으면) 마무리 한 줄.
@@ -1091,7 +1121,8 @@ const TERMS = [
     title: "개인정보는 이렇게 다뤄요",
     lead: "파일업에는 회원가입이 없어 이름, 연락처 같은 개인정보를 받지 않습니다.",
     items: [
-      "쿠키, 방문 분석 도구, 광고 추적 코드를 쓰지 않습니다.",
+      "사이트를 다듬기 위해 구글 애널리틱스로 방문 통계를 모으며, 이때 분석 쿠키가 쓰입니다. 자세한 내용은 개인정보처리방침에 적었습니다.",
+      "광고 추적 코드는 쓰지 않습니다.",
       "순위표 아래 다른 웹하드 목록을 펼쳤는지만 브라우저에 잠시 기억하며, 탭을 닫으면 지워지고 어디로도 보내지 않습니다.",
       "사이트를 호스팅하는 서비스가 보안을 위해 접속 기록을 따로 남길 수 있습니다.",
       "공식 사이트로 이동한 뒤 입력하는 개인정보는 그 서비스의 개인정보처리방침을 따릅니다.",
@@ -1147,10 +1178,81 @@ function termsPage(css) {
   const page = new Page("terms/index.html");
   const title = `이용약관·운영 원칙: 정보 수정, 제휴, 개인정보 안내 | ${BRAND}`;
   const description = "파일업이 웹하드 순위와 혜택 정보를 다루는 원칙을 정리했어요. 외부 사이트로 이동할 때의 개인정보, 브라우저 저장소, 정보 수정과 제휴에 관한 안내를 확인해 보세요.";
-  const content = h(
+  const content = docCards(TERMS);
+  return sheet(
+    page,
+    null,
+    "TERMS & POLICY",
+    "이용약관·운영 원칙",
+    `파일업을 편하게 이용하실 수 있도록 미리 알아 두시면 좋은 내용을 정리했습니다. 시행일 ${TERMS_DATE}.`,
+    content,
+    { title, description, ld: [crumbLd(page, [["이용약관·운영 원칙", "terms/"]])] },
+    css,
+  );
+}
+
+const PRIVACY_DATE = "2026년 12월 18일";
+
+// 개인정보처리방침. 실제로 하는 일(구글 애널리틱스 방문 통계, 세션 저장소 한 값)만 적는다. 관리 설정값은 적지 않는다.
+const PRIVACY = [
+  {
+    title: "모으는 정보",
+    lead: "파일업은 회원가입이 없고 이름, 연락처, 이메일 같은 정보를 직접 받지 않습니다. 방문 통계를 위해 아래 정보만 자동으로 모입니다.",
+    items: [
+      "본 페이지 주소와 제목, 머문 시간, 스크롤 정도",
+      "웹하드 바로가기를 누른 기록(업체, 버튼 자리, 그때 보인 순위)",
+      "브라우저와 기기 종류, 화면 크기, 언어, 대략적인 지역(도시 단위)",
+      "어떤 검색어나 사이트를 거쳐 들어왔는지에 관한 유입 정보",
+    ],
+    note: "이 정보로 특정 개인을 알아보지 않으며, 다른 정보와 합쳐 개인을 찾지 않습니다.",
+  },
+  {
+    title: "쓰는 곳",
+    lead: "모은 정보는 사이트를 더 쓰기 좋게 만드는 데에만 씁니다.",
+    items: ["어떤 페이지와 정보가 많이 쓰이는지 알아보기", "페이지 구성과 안내 문구를 고치기", "오류가 나는 화면을 찾아 고치기"],
+  },
+  {
+    title: "구글 애널리틱스와 쿠키",
+    lead: "방문 통계는 Google LLC의 구글 애널리틱스로 처리합니다.",
+    items: [
+      "방문자를 구분하기 위해 _ga로 시작하는 분석 쿠키를 브라우저에 저장합니다.",
+      "통계 정보는 인터넷을 통해 미국 등에 있는 Google 서버로 보내져 보관됩니다.",
+      "구글 애널리틱스는 IP 주소를 기록하거나 보관하지 않습니다.",
+      "통계 정보는 구글 애널리틱스에 정한 보관 기간이 지나면 자동으로 지워집니다.",
+    ],
+    note: "Google이 정보를 다루는 방식은 Google 개인정보처리방침을 따릅니다.",
+  },
+  {
+    title: "통계에서 빠지는 방법",
+    lead: "통계 수집을 원하지 않으시면 아래 방법으로 막을 수 있습니다.",
+    items: [
+      "브라우저 설정에서 쿠키를 막거나 지웁니다.",
+      "Google이 제공하는 구글 애널리틱스 차단 브라우저 부가 기능을 설치합니다.",
+      "쿠키를 막아도 파일업의 모든 정보는 그대로 볼 수 있습니다.",
+    ],
+  },
+  {
+    title: "브라우저에 잠시 기억하는 값",
+    lead: "순위표 아래 다른 웹하드 목록을 펼쳤는지 하나만 브라우저 세션 저장소에 기억합니다.",
+    items: ["탭을 닫으면 지워지고 어디로도 보내지 않습니다."],
+  },
+  {
+    title: "공식 사이트로 이동한 뒤에는",
+    lead: "사이트 확인 버튼으로 이동한 웹하드에서 입력하는 정보는 그 서비스의 개인정보처리방침을 따릅니다.",
+    items: ["파일업은 이동한 사이트에서 입력한 정보를 받지 않습니다."],
+  },
+  {
+    title: "바뀌면 알려 드려요",
+    lead: "모으는 정보나 쓰는 도구가 바뀌면 이 방침을 고치고 시행일을 새로 적습니다.",
+    items: [`지금 방침은 ${PRIVACY_DATE}부터 적용합니다.`],
+  },
+];
+
+function docCards(list) {
+  return h(
     "ol",
     { class: "cards cards--doc" },
-    TERMS.map((t, i) =>
+    list.map((t, i) =>
       h(
         "li",
         { class: "card" },
@@ -1162,14 +1264,20 @@ function termsPage(css) {
       ),
     ),
   );
+}
+
+function privacyPage(css) {
+  const page = new Page("privacy/index.html");
+  const title = `개인정보처리방침: 방문 통계와 쿠키, 모으는 정보 안내 | ${BRAND}`;
+  const description = "파일업이 방문 통계를 위해 구글 애널리틱스로 모으는 정보와 쿠키, 쓰는 곳, 통계에서 빠지는 방법을 정리했어요. 회원가입이 없어 이름이나 연락처는 받지 않아요.";
   return sheet(
     page,
     null,
-    "TERMS & POLICY",
-    "이용약관·운영 원칙",
-    `파일업을 편하게 이용하실 수 있도록 미리 알아 두시면 좋은 내용을 정리했습니다. 시행일 ${TERMS_DATE}.`,
-    content,
-    { title, description, ld: [crumbLd(page, [["이용약관·운영 원칙", "terms/"]])] },
+    "PRIVACY POLICY",
+    "개인정보처리방침",
+    `파일업이 어떤 정보를 모으고 어떻게 쓰는지 정리했습니다. 시행일 ${PRIVACY_DATE}.`,
+    docCards(PRIVACY),
+    { title, description, ld: [crumbLd(page, [["개인정보처리방침", "privacy/"]])] },
     css,
   );
 }
@@ -1230,7 +1338,7 @@ function detailPage(ctx, v, css) {
             ),
           )
         : h("p", { class: "profile__notice" }, "순위는 매주 공개 지표로 다시 매겨요. 혜택과 이용 조건은 공식 사이트에서 확인해 주세요."),
-      v.url ? h("a", { class: "card__go vstat__go", href: page.url(`go/${v.id}/`), ...goAttrs(v) }, h("span", { class: "sr-only" }, `${v.name} `), "사이트 확인") : null,
+      v.url ? h("a", { class: "card__go vstat__go", href: page.url(`go/${v.id}/`), ...goAttrs(v, "detail_box", entry?.rank ?? null) }, h("span", { class: "sr-only" }, `${v.name} `), "사이트 확인") : null,
     ),
   );
 
@@ -1356,7 +1464,7 @@ function goPage(v) {
     h("main", { class: "jump", "data-to": code }, h("p", { class: "jump__text" }, `${v.name}로 이동하고 있어요.`), h("noscript", null, h("p", { class: "jump__text" }, "자바스크립트를 켜면 바로 이동해요."))),
     h("script", null, script),
   ];
-  return [page, doc(page, { title: `${v.name}로 이동 | ${BRAND}`, robots: "noindex,nofollow" }, body, null, [script])];
+  return [page, doc(page, { title: `${v.name}로 이동 | ${BRAND}`, robots: "noindex,nofollow", noStats: true }, body, null, [script])];
 }
 
 function notFound(css) {
@@ -1389,6 +1497,7 @@ export function build() {
     ...ctx.deals.map((p) => dealPage(ctx, p, "x")),
     criteriaPage(ctx, "x"),
     termsPage("x"),
+    privacyPage("x"),
     ...ctx.vendors.map((v) => detailPage(ctx, v, "x")),
   ];
   const textForFonts = draft.map(([, html]) => html.replace(/<[^>]+>/g, " ")).join("") + "0123456789▲▼-·→©";
@@ -1396,7 +1505,7 @@ export function build() {
   const css = [fonts.css, stripComments(readFileSync("src/site.css", "utf8")).trim(), tintStyles(ctx.vendors)].join("\n\n") + "\n";
   const cssHash = hashOf(css).slice(0, 10);
   writeOut("assets/site.css", css);
-  for (const [name, { text }] of Object.entries(SCRIPTS)) writeOut(`assets/${name}.js`, text);
+  for (const [name, { text }] of Object.entries(SCRIPTS)) if (name !== "ga" || GA) writeOut(`assets/${name}.js`, text);
   mkdirSync(join(OUT, "assets/fonts"), { recursive: true });
   for (const f of fonts.files) copyFileSync(`assets/fonts/${f}`, join(OUT, "assets/fonts", f));
   copyFileSync("assets/fonts/LICENSE.txt", join(OUT, "assets/fonts/LICENSE.txt"));
@@ -1416,6 +1525,7 @@ export function build() {
     ...ctx.deals.map((p) => dealPage(ctx, p, cssHash)),
     criteriaPage(ctx, cssHash),
     termsPage(cssHash),
+    privacyPage(cssHash),
     ...ctx.vendors.map((v) => detailPage(ctx, v, cssHash)),
     notFound(cssHash),
   ];
@@ -1433,6 +1543,7 @@ export function build() {
       ...ctx.deals.map((p) => [`benefits/${p.id}/`, date]),
       ["criteria/", null],
       ["terms/", null],
+      ["privacy/", null],
       ...ctx.vendors.map((v) => [`webhard/${v.id}/`, date]),
     ];
     writeOut(
@@ -1461,6 +1572,7 @@ export function build() {
       ...ctx.deals.map((p) => `- [${p.title}](benefits/${p.id}/): 조건에 맞는 ${p.list.length}곳`),
       "- [순위 검증 가이드](criteria/): 순위 항목과 자주 묻는 질문",
       "- [이용약관·운영 원칙](terms/): 정보 수정·제휴와 개인정보 안내",
+      "- [개인정보처리방침](privacy/): 방문 통계와 쿠키 안내",
       ...ctx.vendors.map((v) => `- [${v.name}](webhard/${v.id}/): ${v.name} 순위와 가입 혜택`),
       ...(date
         ? ["", `## 이번 주 순위 (${date})`, "", ...ctx.top.map((e, i) => `${i + 1}. ${ctx.byId[e.id].name}: ${fmtPoints(e.total, decimals)}점 / ${fmtPoints(scale, 0)}점`)]

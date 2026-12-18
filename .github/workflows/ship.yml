@@ -33,6 +33,7 @@ jobs:
       - name: 빌드
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
+          GA_ID: ${{ vars.GA_ID }}
         run: node bin/compose.mjs
       - name: 주소 자리표시 확인
         run: |
