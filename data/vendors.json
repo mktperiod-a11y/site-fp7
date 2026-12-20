@@ -12,14 +12,14 @@
     "benefits": [
       {
         "kind": "join",
-        "text": "가입 10,000BP"
+        "text": "가입 1,000B"
       },
       {
         "kind": "event",
         "text": "앱 설치 2,000P"
       }
     ],
-    "checked": "2026-10-28",
+    "checked": "2026-12-12",
     "company": {
       "name": "(주)엔아이위즈",
       "bizNo": "314-87-02698",
