@@ -12,14 +12,14 @@
     "benefits": [
       {
         "kind": "join",
-        "text": "가입 10,000BP"
+        "text": "가입 1,000B"
       },
       {
         "kind": "event",
         "text": "앱 설치 2,000P"
       }
     ],
-    "checked": "2026-10-28",
+    "checked": "2026-12-11",
     "company": {
       "name": "(주)엔아이위즈",
       "bizNo": "314-87-02698",
@@ -165,11 +165,11 @@
       },
       {
         "kind": "event",
-        "text": "첫 달 100원"
+        "text": "출석 50P"
       },
       {
         "kind": "event",
-        "text": "출석 50P"
+        "text": "앱 리뷰 300P"
       }
     ],
     "company": {
@@ -177,7 +177,7 @@
       "bizNo": "144-81-16169",
       "kcc": "제3-01-13-0013호"
     },
-    "checked": "2026-10-28",
+    "checked": "2026-12-11",
     "domainYear": 2013
   },
   {
