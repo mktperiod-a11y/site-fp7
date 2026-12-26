@@ -9162,6 +9162,177 @@
           "ratings": 83
         }
       }
+    },
+    {
+      "date": "2026-12-26",
+      "values": {
+        "ondisk": {
+          "perkJoin": 10000,
+          "perkEvents": 1,
+          "web": 9208,
+          "webPrior": 9095,
+          "installs": 981512,
+          "installsText": "50만+",
+          "score": 4.7605453,
+          "ratings": 15544
+        },
+        "kdisk": {
+          "perkJoin": 10000,
+          "perkEvents": 1,
+          "web": 22052,
+          "webPrior": 30541,
+          "installs": 69941,
+          "installsText": "5만+",
+          "score": 4.872549,
+          "ratings": 650
+        },
+        "filebogo": {
+          "perkJoin": 1000,
+          "perkEvents": 0,
+          "web": 202109,
+          "webPrior": 200180,
+          "installs": 194428,
+          "installsText": "10만+",
+          "score": 3.5120773,
+          "ratings": 4036
+        },
+        "yesfile": {
+          "perkJoin": 1000,
+          "perkEvents": 0,
+          "web": 189183,
+          "webPrior": 183988,
+          "installs": 695873,
+          "installsText": "50만+",
+          "score": 3.7654321,
+          "ratings": 1628
+        },
+        "wedisk": {
+          "perkJoin": 2000,
+          "perkEvents": 1,
+          "web": 79899,
+          "webPrior": 85139
+        },
+        "filenori": {
+          "perkJoin": 2000,
+          "perkEvents": 1,
+          "web": 89666,
+          "webPrior": 87405,
+          "installs": 89216,
+          "installsText": "5만+",
+          "score": 4.23,
+          "ratings": 216
+        },
+        "filekuki": {
+          "perkJoin": 1000,
+          "perkEvents": 2,
+          "web": 196701,
+          "webPrior": 186403,
+          "installs": 62133,
+          "installsText": "5만+",
+          "score": 4.620968,
+          "ratings": 1233
+        },
+        "filesun": {
+          "perkJoin": 300,
+          "perkEvents": 2,
+          "web": 22485,
+          "webPrior": 22213,
+          "installs": 790953,
+          "installsText": "50만+",
+          "score": 4.739045,
+          "ratings": 15277
+        },
+        "filejo": {
+          "perkJoin": 500,
+          "perkEvents": 1,
+          "web": 37739,
+          "webPrior": 22928,
+          "installs": 307343,
+          "installsText": "10만+",
+          "score": 4.251852,
+          "ratings": 460
+        },
+        "filemong": {
+          "perkJoin": 1000,
+          "perkEvents": 2,
+          "web": 91058,
+          "webPrior": 90630,
+          "installs": 265413,
+          "installsText": "10만+",
+          "score": 4.821429,
+          "ratings": 5047
+        },
+        "filemaru": {
+          "perkJoin": 0,
+          "perkEvents": 1,
+          "web": 200595,
+          "webPrior": 198749,
+          "installs": 226173,
+          "installsText": "10만+",
+          "score": 2.44,
+          "ratings": 752
+        },
+        "ssadafile": {
+          "perkJoin": 300,
+          "perkEvents": 1,
+          "web": 2788676,
+          "webPrior": 264414,
+          "installs": 233057,
+          "installsText": "10만+",
+          "score": 4.456221,
+          "ratings": 2173
+        },
+        "filecity": {
+          "perkJoin": 100,
+          "perkEvents": 1,
+          "web": 511784,
+          "webPrior": 497695,
+          "installs": 21895,
+          "installsText": "1만+",
+          "score": 4.3194447,
+          "ratings": 72
+        },
+        "todisk": {
+          "perkJoin": 0,
+          "perkEvents": 2,
+          "web": 87649,
+          "webPrior": 87052,
+          "installs": 73942,
+          "installsText": "5만+",
+          "score": 3.16,
+          "ratings": 226
+        },
+        "filestar": {
+          "perkJoin": 5000,
+          "perkEvents": 0,
+          "web": 785837,
+          "webPrior": 705730,
+          "installs": 17044,
+          "installsText": "1만+",
+          "score": 3.6666667,
+          "ratings": 24
+        },
+        "geniefile": {
+          "perkJoin": 300,
+          "perkEvents": 2,
+          "web": 213323,
+          "webPrior": 216663,
+          "installs": 9433,
+          "installsText": "5천+",
+          "score": 4.83,
+          "ratings": 146
+        },
+        "bigfile": {
+          "perkJoin": 500,
+          "perkEvents": 2,
+          "web": 83762,
+          "webPrior": 84762,
+          "installs": 60174,
+          "installsText": "5만+",
+          "score": 3.8433735,
+          "ratings": 83
+        }
+      }
     }
   ]
 }
